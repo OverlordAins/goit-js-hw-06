@@ -143,6 +143,40 @@
       storag.removeItem('Scaner');
       console.log(storag.getItems()); // ["Nanitoids", "Antigravitator", "Droid"]
       console.log('---');
+
+      class StringBuilde {
+        #value;
+
+        constructor(initialValue) {
+          this.#value = initialValue;
+        }
+
+        getValue() {
+          return this.#value;
+        }
+
+        padEnd(str) {
+          this.#value += str;
+        }
+
+        padStart(str) {
+          this.#value = str + this.#value;
+        }
+
+        padBoth(str) {
+          this.#value = str + this.#value + str;
+        }
+      }
+      console.log('TASK-3');
+      const builde = new StringBuilde('.');
+      console.log(builde.getValue()); // "."
+      builde.padStart('^');
+      console.log(builde.getValue()); // "^."
+      builde.padEnd('^');
+      console.log(builde.getValue()); // "^.^"
+      builde.padBoth('=');
+      console.log(builde.getValue()); // "=^.^="
+      console.log('---');
     </script>
   </body>
 </html>
