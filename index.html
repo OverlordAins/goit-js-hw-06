@@ -110,6 +110,39 @@
       console.log(custome.getBalance()); // 19750
       console.log(custome.getOrders()); // ["Burger", "Pizza", "Salad", "Steak"]
       console.log('---');
+
+      class Storag {
+        #items;
+
+        constructor(initialItems) {
+          this.#items = initialItems;
+        }
+
+        getItems() {
+          return this.#items;
+        }
+
+        addItem(newItem) {
+          this.#items.push(newItem);
+        }
+
+        removeItem(itemToRemove) {
+          this.#items = this.#items.filter(item => item !== itemToRemove);
+        }
+      }
+      console.log('TASK-2');
+      const storag = new Storag(['Nanitoids', 'Prolonger', 'Antigravitator']);
+      console.log(storag.getItems()); // ["Nanitoids", "Prolonger", "Antigravitator"]
+
+      storag.addItem('Droid');
+      console.log(storag.getItems()); // ["Nanitoids", "Prolonger", "Antigravitator", "Droid"]
+
+      storag.removeItem('Prolonger');
+      console.log(storag.getItems()); // ["Nanitoids", "Antigravitator", "Droid"]
+
+      storag.removeItem('Scaner');
+      console.log(storag.getItems()); // ["Nanitoids", "Antigravitator", "Droid"]
+      console.log('---');
     </script>
   </body>
 </html>
